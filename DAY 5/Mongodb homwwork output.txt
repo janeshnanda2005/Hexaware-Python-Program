@@ -1,0 +1,116 @@
+TMS_sample> db.course_content.insertOne({ course_id:1,course_name:"Python",modules:["python basics","fTMS_sample> db.course_content.insertOne({ course_id:2,course_name:"Python Advanced",modules:["python basics","functions","oops programming","Structural Programming","Machine Learning","Statistics Basics"],durations:30,active:true})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b25084ba896bc6864aba436')
+}
+TMS_sample> db.course_content.insertOne({ course_id:3,course_name:"Machine Learning Basics",modules:["python basics","Machine Learning","Statistics Basics"],durations:20,active:true})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b250889a896bc6864aba437')
+}
+TMS_sample> db.course_content.find({durations:{$lt:30}})
+[
+  {
+    _id: ObjectId('6b250889a896bc6864aba437'),
+    course_id: 3,
+    course_name: 'Machine Learning Basics',
+    modules: [ 'python basics', 'Machine Learning', 'Statistics Basics' ],
+    durations: 20,
+    active: true
+  }
+]
+TMS_sample> db.course_content.find()
+[
+  {
+    _id: ObjectId('6b25001ca896bc6864aba433'),
+    course_id: 1,
+    course_name: 'Python',
+    modules: [ 'python basics', 'functions', 'oops programming' ],
+    durations: 30,
+    active: true
+  },
+  {
+    _id: ObjectId('6b25084ba896bc6864aba436'),
+    course_id: 2,
+    course_name: 'Python Advanced',
+    modules: [
+      'python basics',
+      'functions',
+      'oops programming',
+      'Structural Programming',
+      'Machine Learning',
+      'Statistics Basics'
+    ],
+    durations: 30,
+    active: true
+  },
+  {
+    _id: ObjectId('6b250889a896bc6864aba437'),
+    course_id: 3,
+    course_name: 'Machine Learning Basics',
+    modules: [ 'python basics', 'Machine Learning', 'Statistics Basics' ],
+    durations: 20,
+    active: true
+  }
+]
+TMS_sample> db.course_content.updateOne({course_id:2},{$set:{durations:25}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+TMS_sample> db.course_content.findOne()
+{
+  _id: ObjectId('6b25001ca896bc6864aba433'),
+  course_id: 1,
+  course_name: 'Python',
+  modules: [ 'python basics', 'functions', 'oops programming' ],
+  durations: 30,
+  active: true
+}
+TMS_sample> db.course_content.updateOne({course_id:1},{$set:{course_name:"Python Basics Course"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+TMS_sample> db.course_content.find();
+[
+  {
+    _id: ObjectId('6b25001ca896bc6864aba433'),
+    course_id: 1,
+    course_name: 'Python Basics Course',
+    modules: [ 'python basics', 'functions', 'oops programming' ],
+    durations: 30,
+    active: true
+  },
+  {
+    _id: ObjectId('6b25084ba896bc6864aba436'),
+    course_id: 2,
+    course_name: 'Python Advanced',
+    modules: [
+      'python basics',
+      'functions',
+      'oops programming',
+      'Structural Programming',
+      'Machine Learning',
+      'Statistics Basics'
+    ],
+    durations: 25,
+    active: true
+  },
+  {
+    _id: ObjectId('6b250889a896bc6864aba437'),
+    course_id: 3,
+    course_name: 'Machine Learning Basics',
+    modules: [ 'python basics', 'Machine Learning', 'Statistics Basics' ],
+    durations: 20,
+    active: true
+  }
+]
+TMS_sample> db.course_content.insertOne({course_id:4,course_name:"sample"})
+{

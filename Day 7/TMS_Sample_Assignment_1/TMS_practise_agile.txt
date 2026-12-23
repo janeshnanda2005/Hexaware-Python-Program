@@ -1,0 +1,39 @@
+TMS PRACTICAL ASSESSMENT AGILE AND SCRUM ANSWERS
+
+1.  USER STORY – ATTENDANCE MANAGEMENT
+
+As a trainer, I want to record learner attendance for each training
+session so that I can monitor learner participation and attendance
+percentage.
+
+2.  ACCEPTANCE CRITERIA – GIVEN / WHEN / THEN
+
+Acceptance Criterion 1: Mark Attendance
+
+Given the trainer is logged into the TMS. When the trainer selects a
+batch and marks a learner as Present or Absent. Then the system should
+save the attendance record.
+
+Acceptance Criterion 2: View Attendance
+
+Given attendance records are available for a batch. When the trainer
+requests the attendance report. Then the system should display
+learner-wise attendance details.
+
+3.  FIBONACCI STORY POINTS
+
+Assigned Story Points: 5
+
+Reason: Attendance recording requires batch selection, learner
+identification, attendance validation and database storage.
+
+4.  SPRINT GOAL
+
+To implement learner attendance management, allowing trainers to record,
+update and view learner attendance records for each training batch.
+
+5.  DEFINITION OF DONE (DoD)
+
+6.  All attendance functionality is implemented and successfully tested.
+
+7.  Code is reviewed, integrated and documented.

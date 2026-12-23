@@ -1,0 +1,76 @@
+DATABASE FUNDAMENTALS – SHORT NOTES
+
+1. What is a database?
+A database is an organized collection of data that is stored electronically so it can be easily accessed, managed, updated, and retrieved.
+Example: A college database can store learner details such as learner ID, name, email, age, and city.
+
+2. What is the difference between DBMS and RDBMS?
+DBMS (Database Management System):
+- Software used to create, store, manage, and retrieve data.
+- Data may be stored in different formats.
+- It does not necessarily organize data into related tables.
+- Example: A file-based database system.
+
+RDBMS (Relational Database Management System):
+- A type of DBMS that stores data in tables made up of rows and columns.
+- Tables can be connected using primary keys and foreign keys.
+- It supports relationships and rules that help maintain data integrity.
+- Examples: Microsoft SQL Server, MySQL, PostgreSQL, and Oracle Database.
+
+Main difference:
+A DBMS manages data, while an RDBMS manages data using related tables and relational constraints.
+
+3. What is the difference between SQL and NoSQL?
+SQL:
+- SQL databases generally use structured, relational tables.
+- They commonly have a predefined schema.
+- They support relationships, joins, and transactions.
+- Examples: SQL Server, MySQL, and PostgreSQL.
+
+NoSQL:
+- NoSQL databases support non-relational data models such as document, key-value, graph, and wide-column.
+- They often allow flexible data structures.
+- They can be useful for large-scale or rapidly changing data.
+- Examples: MongoDB, Redis, and Cassandra.
+
+Main difference:
+SQL is commonly used for relational, structured data. NoSQL supports several non-relational models and flexible data structures. The best choice depends on the application's requirements.
+
+4. What are MDF and LDF files?
+MDF (Primary Data File):
+- The main data file of a SQL Server database.
+- It stores database objects and data, including tables, indexes, and records.
+- A SQL Server database normally has one primary MDF file.
+
+LDF (Log Data File):
+- Stores transaction log records.
+- SQL Server uses the transaction log to track database changes and support recovery.
+- It helps maintain database consistency after failures.
+
+Main difference:
+MDF stores the database's data and objects, while LDF stores the transaction log.
+
+5. What are ACID properties?
+ACID describes four properties that help ensure reliable database transactions.
+
+A – Atomicity:
+A transaction is treated as one complete unit. Either all its operations succeed, or none of them are applied.
+Example: In a bank transfer, money should not be deducted from one account unless it is also credited to the other.
+
+C – Consistency:
+A transaction must move the database from one valid state to another while obeying defined rules and constraints.
+Example: A learner's age must satisfy the table's CHECK constraint.
+
+I – Isolation:
+Concurrent transactions should not interfere with one another in a way that produces invalid results. SQL Server uses isolation levels to control how transactions interact.
+Example: Two users updating account data at the same time should not cause an inconsistent balance.
+
+D – Durability:
+Once a transaction is committed, its changes are persisted and should survive a system failure.
+Example: After a bank transfer is successfully committed, the updated balances remain recorded even if the server restarts.
+
+Quick revision:
+- Atomicity = All or nothing.
+- Consistency = Rules are maintained.
+- Isolation = Transactions do not improperly interfere.
+- Durability = Committed changes are permanent.

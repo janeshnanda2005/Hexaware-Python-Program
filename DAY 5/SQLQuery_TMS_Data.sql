@@ -1,0 +1,114 @@
+--select * from learner;
+--use TMS_Data;
+--GO
+--CREATE TABLE Course(course_id int primary key,
+--course_name varchar(100) not null,course_duration int,course_description varchar(2000));
+--GO
+--CREATE TABLE Trainer(trainer_id int primary key,trainer_name varchar(200),
+--trainer_email varchar(200) unique,
+--batch_id int,course_id int,
+--FOREIGN KEY (course_id) REFERENCES Course(course_id));
+--GO
+--CREATE TABLE Batch(batch_id int primary key,
+--batch_name varchar(100),course_id int,
+--trainer_id int,FOREIGN key(course_id) REFERENCES Course(course_id),
+--FOREIGN KEY (trainer_id) REFERENCES Trainer(trainer_id));
+--GO
+--CREATE TABLE Enrollment(
+--enrollment_id int primary key,
+--id int,
+--batch_id int,
+--enrollment_date DATE,
+--FOREIGN Key (id) REFERENCES learner(id),
+--FOREIGN key (batch_id) REFERENCES Batch(batch_id));
+--Go
+--CREATE TABLE Attendance(
+--attendance_id int Primary key,
+--id int,
+--batch_id int,
+--attendance_date DATE,
+--attendance_status Varchar(20),
+--FOREIGN Key (id) REFERENCES learner(id),
+--FOREIGN KEY (batch_id) REFERENCES Batch(batch_id));
+--GO
+--CREATE TABLE Assesment_Score(
+--assesment_id int primary key,
+--id int,
+--course_id int,
+--assesment_name varchar(200),
+--total_marks DECIMAL(5,2),
+--obtained_marks DECIMAL(5,2),
+--assesment_date DATE,
+--FOREIGN key (id) references learner(id),
+--foreign key (course_id) references Course(course_id),
+--Check(obtained_marks >= 0 and obtained_marks <= total_marks));
+--USE TMS_Data;
+--GO
+--INSERT INTO Course
+--(course_id, course_name, course_duration, course_description)
+--VALUES
+--(201, 'Python Programming', 3, 'Python fundamentals'),
+--(202, 'Machine Learning', 4, 'ML algorithms and model development'),
+--(203, 'SQL Database', 2, 'SQL queries and database management'),
+--(204, 'Web Development', 3, 'HTML, CSS, JavaScript and React');
+--GO
+--INSERT INTO Trainer
+--(trainer_id, trainer_name, trainer_email, batch_id, course_id)
+--VALUES
+--(301, 'Karthik', 'karthik@gmail.com', 401, 201),
+--(302, 'Meena', 'meena@gmail.com', 402, 202),
+--(303, 'Suresh', 'suresh@gmail.com', 403, 203),
+--(304, 'Priya', 'priya.trainer@gmail.com', 404, 204);
+--INSERT INTO Batch
+--(batch_id, batch_name, course_id, trainer_id)
+--VALUES
+--(401, 'Python Batch A', 201, 301),
+--(402, 'ML Batch A', 202, 302),
+--(403, 'SQL Batch A', 203, 303),
+--(404, 'Web Batch A', 204, 304);
+
+
+
+
+--INSERT INTO Enrollment
+--(enrollment_id, id, batch_id, enrollment_date)
+--VALUES
+--(501, 1, 401, '2026-02-01'),
+--(502, 2, 401, '2026-02-02'),
+--(503, 3, 402, '2026-02-03'),
+--(504, 4, 403, '2026-02-04'),
+--(505, 1, 404, '2026-02-05'),
+--(506, 2, 402, '2026-02-06'),
+--(507, 3, 401, '2026-02-07'),
+--(508, 4, 402, '2026-02-08');
+
+--GO
+
+--INSERT INTO Attendance
+--(attendance_id, id, batch_id, attendance_date, attendance_status)
+--VALUES
+--(601, 1, 401, '2026-02-10', 'Present'),
+--(602, 2, 401, '2026-02-10', 'Absent'),
+--(603, 3, 402, '2026-02-10', 'Present'),
+--(604, 4, 403, '2026-02-10', 'Present'),
+--(605, 1, 404, '2026-02-10', 'Absent'),
+--(606, 2, 402, '2026-02-11', 'Present'),
+--(607, 3, 401, '2026-02-11', 'Present'),
+--(608, 4, 402, '2026-02-11', 'Absent');
+
+
+--GO
+
+--INSERT INTO Assesment_Score
+--(assesment_id, id, course_id, assesment_name,
+-- total_marks, obtained_marks, assesment_date)
+--VALUES
+--(701, 1, 201, 'Python Test', 100, 90, '2026-02-15'),
+--(702, 2, 201, 'Python Test', 100, 85, '2026-02-15'),
+--(703, 3, 202, 'ML Test', 100, 92, '2026-02-16'),
+--(704, 4, 203, 'SQL Test', 100, 76, '2026-02-17'),
+--(705, 1, 204, 'Web Test', 100, 95, '2026-02-18'),
+--(706, 2, 202, 'ML Test', 100, 89, '2026-02-19'),
+--(707, 3, 201, 'Python Test', 100, 88, '2026-02-20'),
+--(708, 4, 202, 'ML Test', 100, 81, '2026-02-21');
+
